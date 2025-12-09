@@ -1,0 +1,52 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h4>Add New Book</h4>
+      </div>
+      <div class="card-body">
+        <form action="/buku/add" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="mb-3">
+            <label for="kode_buku" class="form-label">Book Code*</label>
+            <input type="number" class="form-control" id="kode_buku" name="kode_buku" required>
+          </div>
+          <div class="mb-3">
+            <label for="judul_buku" class="form-label">Title*</label>
+            <input type="text" class="form-control" id="judul_buku" name="judul_buku" required>
+          </div>
+          <div class="mb-3">
+            <label for="pengarang" class="form-label">Author</label>
+            <input type="text" class="form-control" id="pengarang" name="pengarang">
+          </div>
+          <div class="mb-3">
+            <label for="penerbit" class="form-label">Publisher</label>
+            <input type="text" class="form-control" id="penerbit" name="penerbit">
+          </div>
+          <div class="mb-3">
+            <label for="tgl_terbit" class="form-label">Publication Date</label>
+            <input type="date" class="form-control" id="tgl_terbit" name="tgl_terbit">
+          </div>
+          <div class="mb-3">
+            <label for="kategori" class="form-label">Category</label>
+            <input type="text" class="form-control" id="kategori" name="kategori">
+          </div>
+          <div class="mb-3">
+            <label for="status_buku" class="form-label">Status*</label>
+            <select class="form-select" id="status_buku" name="status_buku" required>
+              <option value="">-- Select Status --</option>
+              <option value="Tersedia">Tersedia</option>
+              <option value="Dipinjam">Dipinjam</option>
+              <option value="Hilang">Hilang</option>
+              <option value="Rusak">Rusak</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-between">
+            <a href="/buku" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Book</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

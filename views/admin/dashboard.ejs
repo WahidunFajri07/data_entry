@@ -1,0 +1,106 @@
+<!-- views/admin/dashboard.ejs -->
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar (optional) -->
+    <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/dashboard">
+              <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/buku">
+              <i class="bi bi-book"></i> Kelola Buku
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/students">
+              <i class="bi bi-people"></i> Kelola Mahasiswa
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-person"></i> Kelola Dosen
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Dashboard Admin</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <span class="text-muted">Halo, <strong><%= userName %></strong>!</span>
+        </div>
+      </div>
+
+      <%- include('../partials/messages') %>
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Total Buku</div>
+            <div class="card-body">
+              <h5 class="card-title">128</h5>
+              <p class="card-text">Buku tersedia, dipinjam, dll.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card text-white bg-success mb-3">
+            <div class="card-header">Mahasiswa Aktif</div>
+            <div class="card-body">
+              <h5 class="card-title">87</h5>
+              <p class="card-text">Mahasiswa terdaftar</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card text-white bg-info mb-3">
+            <div class="card-header">Peminjaman Hari Ini</div>
+            <div class="card-body">
+              <h5 class="card-title">5</h5>
+              <p class="card-text">Transaksi peminjaman</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="mt-4">Aktivitas Terbaru</h3>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>User</th>
+              <th>Aktivitas</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Mahasiswa A</td>
+              <td>Meminjam buku "Pemrograman Web"</td>
+              <td>10 menit lalu</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Dosen B</td>
+              <td>Menambahkan topik skripsi</td>
+              <td>1 jam lalu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <a href="/auth/logout" class="btn btn-outline-danger mt-3">Logout</a>
+    </main>
+  </div>
+</div>

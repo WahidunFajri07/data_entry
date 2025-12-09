@@ -1,0 +1,56 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h4>Edit Book</h4>
+      </div>
+      <div class="card-body">
+        <form action="/buku/edit/<%= book.id %>" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="mb-3">
+            <label for="id" class="form-label">ID</label>
+            <input type="text" class="form-control" id="id" name="id" value="<%= book.id %>" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="kode_buku" class="form-label">Book Code*</label>
+            <input type="number" class="form-control" id="kode_buku" name="kode_buku" value="<%= book.kode_buku %>" required>
+          </div>
+          <div class="mb-3">
+            <label for="judul_buku" class="form-label">Title*</label>
+            <input type="text" class="form-control" id="judul_buku" name="judul_buku" value="<%= book.judul_buku %>" required>
+          </div>
+          <div class="mb-3">
+            <label for="pengarang" class="form-label">Author</label>
+            <input type="text" class="form-control" id="pengarang" name="pengarang" value="<%= book.pengarang || '' %>">
+          </div>
+          <div class="mb-3">
+            <label for="penerbit" class="form-label">Publisher</label>
+            <input type="text" class="form-control" id="penerbit" name="penerbit" value="<%= book.penerbit || '' %>">
+          </div>
+          <div class="mb-3">
+            <label for="tgl_terbit" class="form-label">Publication Date</label>
+            <input type="date" class="form-control" id="tgl_terbit" name="tgl_terbit" value="<%= book.tgl_terbit ? book.tgl_terbit.toISOString().split('T')[0] : '' %>">
+          </div>
+          <div class="mb-3">
+            <label for="kategori" class="form-label">Category</label>
+            <input type="text" class="form-control" id="kategori" name="kategori" value="<%= book.kategori || '' %>">
+          </div>
+          <div class="mb-3">
+            <label for="status_buku" class="form-label">Status*</label>
+            <select class="form-select" id="status_buku" name="status_buku" required>
+              <option value="">-- Select Status --</option>
+              <option value="Tersedia" <%= book.status_buku === 'Tersedia' ? 'selected' : '' %>>Tersedia</option>
+              <option value="Dipinjam" <%= book.status_buku === 'Dipinjam' ? 'selected' : '' %>>Dipinjam</option>
+              <option value="Hilang" <%= book.status_buku === 'Hilang' ? 'selected' : '' %>>Hilang</option>
+              <option value="Rusak" <%= book.status_buku === 'Rusak' ? 'selected' : '' %>>Rusak</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-between">
+            <a href="/buku" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Update Book</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
